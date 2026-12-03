@@ -1,10 +1,4 @@
-/* system24-web :: youtube.css (standalone build) */
-/* Modeled after https://refact0r.github.io/system24/build/system24.css */
-
-/* system24-web :: core.css
- * Shared TUI-inspired design tokens and base rules modeled after refact0r/system24.
- */
-
+/* system24-youtube.css */
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap');
 
 @font-face {
@@ -16,19 +10,39 @@
         url('https://refact0r.github.io/system24/assets/asciid.woff') format('woff');
 }
 
+body {
+    container-name: body;
+
+    /* font, change to '' for default youtube font */
+    --font: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --code-font: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 300;
+    letter-spacing: -0.05ch;
+
+    /* sizes */
+    --gap: 12px; /* spacing between panels */
+    --divider-thickness: 4px;
+    --border-thickness: 2px; /* thickness of borders around main panels */
+    --border-hover-transition: 0.2s ease; /* transition for borders when hovered */
+
+    /* unrounding options */
+    --unrounding: on; /* off: default, on: remove rounded corners from panels */
+    --round-pfp: off; /* off: square profile pictures, on: rounded profile pictures */
+
+    /* styling options */
+    --ascii-titles: on; /* off: default, on: use ascii font for channel titles */
+
+    /* panel labels */
+    --panel-labels: on; /* off: default, on: add labels to panels */
+    --label-color: var(--text-4); /* color of labels */
+    --label-hover-color: var(--accent-2); /* color of labels when panel is hovered */
+    --label-font-weight: 500; /* font weight of labels */
+}
+
+/* color options */
 :root {
     container-name: root;
     color-scheme: dark;
-
-    /* typography */
-    --font: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --code-font: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-    /* sizing & borders */
-    --gap: 12px;
-    --divider-thickness: 4px;
-    --border-thickness: 2px;
-    --border-hover-transition: 0.2s ease;
 
     /* text colors */
     --text-0: var(--bg-4);
@@ -38,7 +52,7 @@
     --text-4: oklch(60% 0 0);
     --text-5: oklch(40% 0 0);
 
-    /* background & surface colors */
+    /* background and dark colors */
     --bg-1: oklch(31% 0 0);
     --bg-2: oklch(27% 0 0);
     --bg-3: oklch(23% 0 0);
@@ -61,7 +75,7 @@
     --border-hover: var(--accent-2);
     --button-border: hsl(220, 0%, 100%, 0.1);
 
-    /* base palette */
+    /* base colors */
     --red-1: oklch(75% 0.13 0);
     --red-2: oklch(70% 0.13 0);
     --red-3: oklch(65% 0.13 0);
@@ -91,103 +105,9 @@
     --purple-3: oklch(65% 0.12 310);
     --purple-4: oklch(60% 0.12 310);
     --purple-5: oklch(55% 0.12 310);
-
-    /* sRGB triplets (used by sites that wrap variables in rgb(var(--x))) */
-    --s24-bg-4-rgb: 20, 20, 20;
-    --s24-bg-3-rgb: 29, 29, 29;
-    --s24-bg-2-rgb: 38, 38, 38;
-    --s24-bg-1-rgb: 48, 48, 48;
-    --s24-border-rgb: 64, 64, 64;
-    --s24-text-1-rgb: 238, 238, 238;
-    --s24-text-2-rgb: 206, 206, 206;
-    --s24-text-3-rgb: 174, 174, 174;
-    --s24-text-4-rgb: 128, 128, 128;
-    --s24-accent-rgb: 181, 137, 214;
-    --s24-red-rgb: 223, 122, 155;
-    --s24-green-rgb: 59, 182, 147;
-    --s24-blue-rgb: 53, 175, 201;
-
-    /* label defaults */
-    --label-color: var(--text-4);
-    --label-hover-color: var(--accent-2);
-    --label-font-weight: 500;
 }
 
-body {
-    container-name: body;
-    font-family: var(--font);
-    font-weight: 300;
-    letter-spacing: -0.05ch;
-    background-color: var(--bg-4);
-    color: var(--text-3);
-
-    /* feature toggles */
-    --unrounding: on;
-    --round-pfp: off;
-    --panel-labels: on;
-    --ascii-titles: on;
-}
-
-@property --unrounding {
-    syntax: 'off | on';
-    inherits: false;
-    initial-value: on;
-}
-
-@property --round-pfp {
-    syntax: 'off | on';
-    inherits: false;
-    initial-value: off;
-}
-
-@property --panel-labels {
-    syntax: 'off | on';
-    inherits: false;
-    initial-value: on;
-}
-
-@property --ascii-titles {
-    syntax: 'off | on';
-    inherits: false;
-    initial-value: on;
-}
-
-/* selection & scrollbars */
-::selection {
-    background-color: var(--accent-2);
-    color: var(--text-0);
-}
-
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-    background-color: var(--bg-4);
-}
-
-::-webkit-scrollbar-track {
-    background-color: var(--bg-4);
-}
-
-::-webkit-scrollbar-thumb {
-    background-color: var(--bg-1);
-    border: 1px solid var(--border);
-    border-radius: 0 !important;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background-color: var(--accent-3);
-}
-
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--bg-1) var(--bg-4);
-}
-
-/* system24-web :: youtube.css
- * TUI-inspired system24 theme for YouTube (desktop & m.youtube.com).
- */
-
-/* --- YouTube Color & Surface Tokens --- */
+/* youtube color overrides */
 :root,
 html,
 html[dark],
@@ -195,7 +115,6 @@ html[darker-dark-theme],
 html[system-icons],
 ytd-app,
 ytm-app {
-    /* Newest baseline tokens */
     --yt-sys-color-baseline--base-background: var(--bg-4) !important;
     --yt-sys-color-baseline--menu-background: var(--bg-3) !important;
     --yt-sys-color-baseline--raised-background: var(--bg-3) !important;
@@ -211,7 +130,6 @@ ytm-app {
     --yt-sys-color-baseline--overlay-background-solid: var(--bg-4) !important;
     --yt-sys-color-baseline--overlay-text-primary: var(--text-1) !important;
 
-    /* Spec surface & text tokens */
     --yt-spec-base-background: var(--bg-4) !important;
     --yt-spec-raised-background: var(--bg-3) !important;
     --yt-spec-menu-background: var(--bg-3) !important;
@@ -264,7 +182,6 @@ ytm-app {
     --yt-spec-touch-response: var(--active) !important;
     --iron-icon-fill-color: var(--text-2) !important;
 
-    /* Searchbox */
     --ytd-searchbox-background: var(--bg-4) !important;
     --ytd-searchbox-text-color: var(--text-1) !important;
     --ytd-searchbox-border-color: var(--border) !important;
@@ -276,14 +193,12 @@ ytm-app {
     --ytd-searchbox-legacy-button-hover-border-color: var(--border-hover) !important;
     --ytd-searchbox-legacy-button-icon-color: var(--accent-2) !important;
 
-    /* Links & Tooltips */
     --yt-endpoint-color: var(--text-2) !important;
     --yt-endpoint-visited-color: var(--text-3) !important;
     --yt-endpoint-hover-color: var(--accent-1) !important;
     --paper-tooltip-background: var(--bg-3) !important;
     --paper-tooltip-text-color: var(--text-1) !important;
 
-    /* Live Chat */
     --yt-live-chat-background-color: var(--bg-4) !important;
     --yt-live-chat-primary-text-color: var(--text-1) !important;
     --yt-live-chat-secondary-text-color: var(--text-4) !important;
@@ -298,7 +213,7 @@ ytm-app {
     --yt-live-chat-sponsor-color: var(--green-2) !important;
 }
 
-/* --- Typography --- */
+/* typography */
 html,
 body,
 ytd-app,
@@ -324,7 +239,25 @@ ytm-app {
     font-weight: 300;
 }
 
-/* --- Disable Ambient Glow & Drop Shadows --- */
+::selection {
+    background-color: var(--accent-2);
+    color: var(--text-0);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background-color: var(--bg-4);
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--bg-1);
+    border: 1px solid var(--border);
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--accent-3);
+}
+
+/* disable ambient mode & shadows */
 #cinematics,
 #cinematic-container,
 #frosted-glass {
@@ -337,17 +270,21 @@ ytm-app {
     box-shadow: none !important;
 }
 
-/* --- Top Navigation Progress Bar --- */
+/* page navigation progress */
 #progress.yt-page-navigation-progress {
     background: var(--accent-2) !important;
     height: 2px !important;
 }
 
-/* --- Masthead / Topbar --- */
+/* topbar / masthead */
 #masthead-container.ytd-app {
     background-color: var(--bg-4) !important;
     padding: 10px var(--gap) 0 var(--gap) !important;
     box-sizing: border-box;
+}
+
+#page-manager.ytd-app {
+    margin-top: 10px;
 }
 
 ytd-masthead#masthead {
@@ -367,7 +304,6 @@ ytd-masthead#masthead:focus-within {
     background-color: transparent !important;
 }
 
-/* Logo accent tint */
 ytd-topbar-logo-renderer [fill="#FF0000"],
 ytd-topbar-logo-renderer [fill="#FF0033"],
 ytd-topbar-logo-renderer [fill="#f03"],
@@ -375,7 +311,7 @@ ytd-topbar-logo-renderer [fill="red"] {
     fill: var(--accent-2) !important;
 }
 
-/* Searchbox */
+/* searchbox */
 .ytSearchboxComponentInputBox,
 .ytSearchboxComponentInputBoxDark,
 #search-form #container.ytd-searchbox {
@@ -416,7 +352,7 @@ ytd-topbar-logo-renderer [fill="red"] {
     background-color: var(--active) !important;
 }
 
-/* --- Left Sidebar / Guide --- */
+/* left sidebar / guide */
 #guide-content.ytd-app,
 tp-yt-app-drawer #guide-content,
 ytd-mini-guide-renderer {
@@ -451,7 +387,7 @@ ytd-guide-section-renderer {
     border-bottom: 1px solid var(--border-light) !important;
 }
 
-/* --- Filter Chips --- */
+/* filter chips */
 ytd-feed-filter-chip-bar-renderer #chips-wrapper.ytd-feed-filter-chip-bar-renderer {
     background-color: var(--bg-4) !important;
     border-bottom: 1px solid var(--border-light);
@@ -479,7 +415,7 @@ yt-chip-cloud-chip-renderer[selected],
     font-weight: 500 !important;
 }
 
-/* --- Video Cards & Grid Items --- */
+/* video cards */
 ytd-rich-item-renderer,
 ytd-video-renderer,
 ytd-grid-video-renderer,
@@ -516,7 +452,7 @@ ytd-channel-name {
     color: var(--text-4) !important;
 }
 
-/* Thumbnail overlays & watched progress bar */
+/* thumbnail overlays & progress */
 .ytThumbnailOverlayProgressBarHostWatchedProgressBar,
 ytd-thumbnail-overlay-resume-playback-renderer {
     background-color: var(--bg-1) !important;
@@ -540,7 +476,7 @@ ytd-thumbnail-overlay-time-status-renderer {
     border: 1px solid var(--border);
 }
 
-/* --- Watch Page Panels --- */
+/* watch page panels */
 ytd-watch-flexy #player-container-outer,
 ytd-watch-flexy #ytd-player {
     border: var(--border-thickness) solid var(--border);
@@ -576,7 +512,6 @@ ytd-watch-metadata #title h1 {
     padding-top: 10px;
 }
 
-/* Comments Panel */
 ytd-comments#comments {
     background-color: var(--bg-4) !important;
     border: var(--border-thickness) solid var(--border);
@@ -598,7 +533,6 @@ ytd-comments#comments:hover {
     color: var(--text-2) !important;
 }
 
-/* Secondary / Up Next / Playlist / Live Chat */
 #secondary-inner.ytd-watch-flexy {
     display: flex;
     flex-direction: column;
@@ -628,7 +562,7 @@ ytd-live-chat-frame#chat:hover {
     border-color: var(--border-hover);
 }
 
-/* --- Video Player Controls --- */
+/* player controls */
 .html5-video-player {
     background-color: var(--bg-4) !important;
 }
@@ -663,7 +597,7 @@ ytd-live-chat-frame#chat:hover {
     background-color: var(--accent-2) !important;
 }
 
-/* --- Buttons --- */
+/* buttons */
 .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--filled,
 .yt-spec-button-shape-next--call-to-action.yt-spec-button-shape-next--filled {
     background-color: var(--accent-2) !important;
@@ -699,7 +633,7 @@ ytd-live-chat-frame#chat:hover {
     background-color: var(--hover) !important;
 }
 
-/* --- Menus, Popups & Dialogs --- */
+/* menus & dialogs */
 ytd-menu-popup-renderer,
 ytd-multi-page-menu-renderer,
 tp-yt-paper-dialog,
@@ -718,7 +652,7 @@ ytd-menu-navigation-item-renderer:hover {
     background-color: var(--hover) !important;
 }
 
-/* --- Mobile YouTube (m.youtube.com) --- */
+/* mobile youtube (m.youtube.com) */
 ytm-mobile-topbar-renderer {
     background-color: var(--bg-4) !important;
     border-bottom: var(--border-thickness) solid var(--border) !important;
@@ -740,13 +674,33 @@ ytm-feed-filter-chip-bar-renderer {
     border-bottom: 1px solid var(--border-light) !important;
 }
 
+ytm-slim-video-metadata-section-renderer,
+ytm-comment-section-renderer {
+    background-color: var(--bg-4) !important;
+    border: 1px solid var(--border) !important;
+    margin: 8px !important;
+    padding: 8px !important;
+}
+
 .yt-spec-bottom-sheet-layout__bottom-sheet-renderer-container,
 .engagement-panel-container {
     background-color: var(--bg-3) !important;
     border-top: var(--border-thickness) solid var(--border-hover) !important;
 }
 
-/* --- Unrounding & Square Avatars --- */
+/* unrounding.css */
+@property --unrounding {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+@property --round-pfp {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: off;
+}
+
 @container body style(--unrounding: on) {
     ytd-app *,
     ytm-app *,
@@ -768,7 +722,13 @@ ytm-feed-filter-chip-bar-renderer {
     }
 }
 
-/* --- ASCII Channel Titles --- */
+/* ascii.css */
+@property --ascii-titles {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
 @container body style(--ascii-titles: on) {
     .ytPageHeaderViewModelTitle,
     ytd-channel-name#channel-name.ytd-c4-tabbed-header-renderer #text {
@@ -778,7 +738,13 @@ ytm-feed-filter-chip-bar-renderer {
     }
 }
 
-/* --- TUI Floating Panel Labels --- */
+/* panel-labels.css */
+@property --panel-labels {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
 @container body style(--panel-labels: on) {
     ytd-masthead#masthead,
     #guide-content.ytd-app,

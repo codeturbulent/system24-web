@@ -1,10 +1,4 @@
-/* system24-web :: instagram.css (standalone build) */
-/* Modeled after https://refact0r.github.io/system24/build/system24.css */
-
-/* system24-web :: core.css
- * Shared TUI-inspired design tokens and base rules modeled after refact0r/system24.
- */
-
+/* system24-instagram.css */
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap');
 
 @font-face {
@@ -16,19 +10,39 @@
         url('https://refact0r.github.io/system24/assets/asciid.woff') format('woff');
 }
 
+body {
+    container-name: body;
+
+    /* font, change to '' for default instagram font */
+    --font: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --code-font: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 300;
+    letter-spacing: -0.05ch;
+
+    /* sizes */
+    --gap: 12px; /* spacing between panels */
+    --divider-thickness: 4px;
+    --border-thickness: 2px; /* thickness of borders around main panels */
+    --border-hover-transition: 0.2s ease; /* transition for borders when hovered */
+
+    /* unrounding options */
+    --unrounding: on; /* off: default, on: remove rounded corners from panels */
+    --round-pfp: off; /* off: square profile pictures, on: rounded profile pictures */
+
+    /* styling options */
+    --ascii-titles: on; /* off: default, on: use ascii font for profile headings */
+
+    /* panel labels */
+    --panel-labels: on; /* off: default, on: add labels to panels */
+    --label-color: var(--text-4); /* color of labels */
+    --label-hover-color: var(--accent-2); /* color of labels when panel is hovered */
+    --label-font-weight: 500; /* font weight of labels */
+}
+
+/* color options */
 :root {
     container-name: root;
     color-scheme: dark;
-
-    /* typography */
-    --font: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --code-font: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-    /* sizing & borders */
-    --gap: 12px;
-    --divider-thickness: 4px;
-    --border-thickness: 2px;
-    --border-hover-transition: 0.2s ease;
 
     /* text colors */
     --text-0: var(--bg-4);
@@ -38,7 +52,7 @@
     --text-4: oklch(60% 0 0);
     --text-5: oklch(40% 0 0);
 
-    /* background & surface colors */
+    /* background and dark colors */
     --bg-1: oklch(31% 0 0);
     --bg-2: oklch(27% 0 0);
     --bg-3: oklch(23% 0 0);
@@ -61,7 +75,7 @@
     --border-hover: var(--accent-2);
     --button-border: hsl(220, 0%, 100%, 0.1);
 
-    /* base palette */
+    /* base colors */
     --red-1: oklch(75% 0.13 0);
     --red-2: oklch(70% 0.13 0);
     --red-3: oklch(65% 0.13 0);
@@ -92,103 +106,25 @@
     --purple-4: oklch(60% 0.12 310);
     --purple-5: oklch(55% 0.12 310);
 
-    /* sRGB triplets (used by sites that wrap variables in rgb(var(--x))) */
+    /* sRGB triplets for Instagram rgb(var(--ig-*)) variables */
     --s24-bg-4-rgb: 20, 20, 20;
     --s24-bg-3-rgb: 29, 29, 29;
     --s24-bg-2-rgb: 38, 38, 38;
     --s24-bg-1-rgb: 48, 48, 48;
     --s24-border-rgb: 64, 64, 64;
     --s24-text-1-rgb: 238, 238, 238;
-    --s24-text-2-rgb: 206, 206, 206;
-    --s24-text-3-rgb: 174, 174, 174;
     --s24-text-4-rgb: 128, 128, 128;
     --s24-accent-rgb: 181, 137, 214;
     --s24-red-rgb: 223, 122, 155;
     --s24-green-rgb: 59, 182, 147;
     --s24-blue-rgb: 53, 175, 201;
-
-    /* label defaults */
-    --label-color: var(--text-4);
-    --label-hover-color: var(--accent-2);
-    --label-font-weight: 500;
 }
 
-body {
-    container-name: body;
-    font-family: var(--font);
-    font-weight: 300;
-    letter-spacing: -0.05ch;
-    background-color: var(--bg-4);
-    color: var(--text-3);
-
-    /* feature toggles */
-    --unrounding: on;
-    --round-pfp: off;
-    --panel-labels: on;
-    --ascii-titles: on;
-}
-
-@property --unrounding {
-    syntax: 'off | on';
-    inherits: false;
-    initial-value: on;
-}
-
-@property --round-pfp {
-    syntax: 'off | on';
-    inherits: false;
-    initial-value: off;
-}
-
-@property --panel-labels {
-    syntax: 'off | on';
-    inherits: false;
-    initial-value: on;
-}
-
-@property --ascii-titles {
-    syntax: 'off | on';
-    inherits: false;
-    initial-value: on;
-}
-
-/* selection & scrollbars */
-::selection {
-    background-color: var(--accent-2);
-    color: var(--text-0);
-}
-
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-    background-color: var(--bg-4);
-}
-
-::-webkit-scrollbar-track {
-    background-color: var(--bg-4);
-}
-
-::-webkit-scrollbar-thumb {
-    background-color: var(--bg-1);
-    border: 1px solid var(--border);
-    border-radius: 0 !important;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background-color: var(--accent-3);
-}
-
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--bg-1) var(--bg-4);
-}
-
-/* system24-web :: instagram.css
- * TUI-inspired system24 theme for Instagram (desktop, mobile web & DMs).
- */
-
-/* --- Instagram CSS Variables (RGB triplets + direct colors) --- */
+/* instagram variable overrides */
 :root,
+html,
+html._aa4d,
+html._aa4c,
 body,
 ._aa4d,
 ._aa4c,
@@ -198,7 +134,6 @@ body,
 .xdt5ytf,
 .x1iyjqo2,
 .xl56j7k {
-    /* Instagram rgb(var(...)) tokens */
     --web-always-black: var(--s24-bg-4-rgb) !important;
     --web-always-white: var(--s24-text-1-rgb) !important;
     --always-white: var(--s24-text-1-rgb) !important;
@@ -225,7 +160,7 @@ body,
     --barcelona-logo: var(--s24-text-1-rgb) !important;
 
     --ig-primary-button: var(--s24-accent-rgb) !important;
-    --ig-primary-button-hover: var(--accent-1) !important;
+    --ig-primary-button-hover: var(--s24-accent-rgb) !important;
     --ig-secondary-button: var(--s24-text-1-rgb) !important;
     --ig-secondary-button-background: var(--s24-bg-2-rgb) !important;
     --ig-secondary-button-hover: var(--s24-bg-1-rgb) !important;
@@ -246,7 +181,6 @@ body,
     --ig-toggle-outline-prism: var(--s24-text-1-rgb) !important;
     --ig-toggle-background-on-prism: var(--s24-accent-rgb) !important;
 
-    /* Direct color tokens */
     --wbloks-primary-text: var(--text-1) !important;
     --primary-text: var(--text-1) !important;
     --secondary-text: var(--text-4) !important;
@@ -256,19 +190,17 @@ body,
     --primary-button-text: var(--text-0) !important;
     --always-dark-overlay: var(--bg-4) !important;
 
-    /* DM tokens */
     --mwp-primary-theme-color: var(--bg-2) !important;
     --chat-composer-button-color: var(--accent-2) !important;
     --chat-outgoing-message-bubble-background-color: var(--bg-2) !important;
     --chat-incoming-message-bubble-background-color: var(--bg-3) !important;
 
-    /* Radius tokens */
     --modal-border-radius: 0px !important;
     --card-border-radius: 0px !important;
     --button-border-radius: 0px !important;
 }
 
-/* --- Typography & Base Surfaces --- */
+/* typography & base */
 html,
 body,
 main,
@@ -300,13 +232,31 @@ body,
     font-weight: 300;
 }
 
+::selection {
+    background-color: var(--accent-2);
+    color: var(--text-0);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background-color: var(--bg-4);
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--bg-1);
+    border: 1px solid var(--border);
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--accent-3);
+}
+
 *,
 *::before,
 *::after {
     box-shadow: none !important;
 }
 
-/* --- Navigation Sidebar & Mobile Bars --- */
+/* navigation sidebar & mobile bars */
 div[role='navigation'],
 nav,
 .x1xgvd2v {
@@ -337,7 +287,7 @@ svg[aria-label='Loading...'] {
     stroke: var(--accent-2) !important;
 }
 
-/* --- Feed Posts --- */
+/* feed posts */
 main article {
     background-color: var(--bg-4) !important;
     border: var(--border-thickness) solid var(--border) !important;
@@ -357,19 +307,17 @@ main article header {
     margin-bottom: 8px;
 }
 
-/* Comment input inside posts */
 main article textarea,
 main article input {
     background-color: var(--bg-4) !important;
     color: var(--text-1) !important;
 }
 
-/* --- Stories Tray & Story Rings --- */
+/* stories */
 .x5qyhuo {
     background-color: var(--bg-4) !important;
 }
 
-/* Replace circular gradient canvas ring with crisp system24 outline */
 button:has(canvas + span > img[alt$="'s profile picture"]) canvas {
     display: none !important;
 }
@@ -389,12 +337,11 @@ button[aria-label^='Story by']:not([aria-label$='not seen']) span {
     outline-width: 1px !important;
 }
 
-/* Story progress bar */
 ._ac3p {
     background-color: var(--accent-2) !important;
 }
 
-/* --- Profile Header & Explore / Profile Grids --- */
+/* profile & explore grid */
 main > div > header {
     background-color: var(--bg-4) !important;
     border: var(--border-thickness) solid var(--border);
@@ -420,7 +367,7 @@ main a[href*='/reel/']:hover {
     border-color: var(--border-hover) !important;
 }
 
-/* --- Icons & Accents --- */
+/* icons */
 svg[aria-label='Unlike'],
 svg[aria-label='Verified'] {
     fill: var(--accent-2) !important;
@@ -434,7 +381,7 @@ svg[aria-label='Close'] {
     color: var(--text-1) !important;
 }
 
-/* --- Inputs, Buttons & Links --- */
+/* inputs & buttons */
 input,
 textarea,
 div[role='textbox'] {
@@ -484,7 +431,7 @@ a:hover {
     color: var(--accent-1);
 }
 
-/* --- Dialogs, Popups & Modals --- */
+/* dialogs & popups */
 div[role='dialog'],
 div[role='menu'],
 ._aggc {
@@ -494,7 +441,7 @@ div[role='menu'],
     box-sizing: border-box;
 }
 
-/* --- Direct Messages (/direct/) --- */
+/* direct messages (/direct/) */
 .xnz67gz {
     background-color: var(--bg-4) !important;
 }
@@ -504,7 +451,6 @@ div[role='menu'],
     border-color: var(--border) !important;
 }
 
-/* Outgoing & incoming DM bubbles */
 .x11jlvup > div,
 div[style*='--chat-outgoing-message-bubble-background-color'] {
     border: 1px solid var(--accent-3);
@@ -519,19 +465,29 @@ div[style*='--chat-incoming-message-bubble-background-color'] {
     color: var(--text-1) !important;
 }
 
-/* DM Composer */
 div[role='textbox'][aria-label='Message'] {
     padding: 4px 6px;
 }
 
-/* Notes */
 .xsnw5ke,
 .x3zg9eu::after {
     background-color: var(--bg-3) !important;
     border: 1px solid var(--border) !important;
 }
 
-/* --- Unrounding & Square Profile Pictures --- */
+/* unrounding.css */
+@property --unrounding {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+@property --round-pfp {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: off;
+}
+
 @container body style(--unrounding: on) {
     *,
     *::before,
@@ -548,7 +504,13 @@ div[role='textbox'][aria-label='Message'] {
     }
 }
 
-/* --- ASCII Profile Headings --- */
+/* ascii.css */
+@property --ascii-titles {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
 @container body style(--ascii-titles: on) {
     main > div > header h2,
     main > div > header h1 {
@@ -558,7 +520,13 @@ div[role='textbox'][aria-label='Message'] {
     }
 }
 
-/* --- TUI Floating Panel Labels --- */
+/* panel-labels.css */
+@property --panel-labels {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
 @container body style(--panel-labels: on) {
     main article,
     main > div > header {
