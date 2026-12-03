@@ -1,0 +1,414 @@
+/* system24-web :: instagram.css
+ * TUI-inspired system24 theme for Instagram (desktop, mobile web & DMs).
+ */
+
+/* --- Instagram CSS Variables (RGB triplets + direct colors) --- */
+:root,
+body,
+._aa4d,
+._aa4c,
+.x1qjc9v5,
+.x9f619,
+.x78zum5,
+.xdt5ytf,
+.x1iyjqo2,
+.xl56j7k {
+    /* Instagram rgb(var(...)) tokens */
+    --web-always-black: var(--s24-bg-4-rgb) !important;
+    --web-always-white: var(--s24-text-1-rgb) !important;
+    --always-white: var(--s24-text-1-rgb) !important;
+    --grey-9: var(--s24-bg-4-rgb) !important;
+    --grey-2: var(--s24-border-rgb) !important;
+
+    --ig-primary-background: var(--s24-bg-4-rgb) !important;
+    --ig-secondary-background: var(--s24-bg-3-rgb) !important;
+    --ig-banner-background: var(--s24-bg-4-rgb) !important;
+    --ig-highlight-background: var(--s24-bg-2-rgb) !important;
+    --ig-elevated-background: var(--s24-bg-3-rgb) !important;
+    --ig-elevated-highlight-background: var(--s24-bg-2-rgb) !important;
+    --ig-bubble-background: var(--s24-bg-2-rgb) !important;
+    --ig-hover-overlay: var(--s24-text-1-rgb), 0.08 !important;
+    --hover-overlay: var(--hover) !important;
+
+    --ig-primary-text: var(--s24-text-1-rgb) !important;
+    --ig-secondary-text: var(--s24-text-4-rgb) !important;
+    --ig-tertiary-text: var(--s24-text-4-rgb) !important;
+    --ig-text-on-media: var(--s24-text-1-rgb) !important;
+    --ig-text-on-color: var(--s24-bg-4-rgb) !important;
+    --ig-primary-icon: var(--s24-text-1-rgb) !important;
+    --ig-tertiary-icon: var(--s24-accent-rgb) !important;
+    --barcelona-logo: var(--s24-text-1-rgb) !important;
+
+    --ig-primary-button: var(--s24-accent-rgb) !important;
+    --ig-primary-button-hover: var(--accent-1) !important;
+    --ig-secondary-button: var(--s24-text-1-rgb) !important;
+    --ig-secondary-button-background: var(--s24-bg-2-rgb) !important;
+    --ig-secondary-button-hover: var(--s24-bg-1-rgb) !important;
+
+    --ig-badge: var(--s24-accent-rgb) !important;
+    --ig-link: var(--s24-accent-rgb) !important;
+    --ig-error-or-destructive: var(--s24-red-rgb) !important;
+    --ig-success: var(--s24-green-rgb) !important;
+    --ig-close-friends-refreshed: var(--s24-green-rgb) !important;
+    --blue-2: var(--s24-blue-rgb) !important;
+
+    --ig-separator: var(--s24-border-rgb) !important;
+    --ig-elevated-separator: var(--s24-border-rgb) !important;
+    --post-separator: var(--s24-border-rgb) !important;
+    --ig-stroke: var(--s24-border-rgb) !important;
+    --ig-stroke-prism: var(--s24-bg-4-rgb) !important;
+    --ig-text-input-border-hover-prism: var(--s24-accent-rgb) !important;
+    --ig-toggle-outline-prism: var(--s24-text-1-rgb) !important;
+    --ig-toggle-background-on-prism: var(--s24-accent-rgb) !important;
+
+    /* Direct color tokens */
+    --wbloks-primary-text: var(--text-1) !important;
+    --primary-text: var(--text-1) !important;
+    --secondary-text: var(--text-4) !important;
+    --chat-admin-text-color: var(--s24-text-4-rgb) !important;
+    --primary-icon: var(--accent-2) !important;
+    --primary-button: var(--accent-2) !important;
+    --primary-button-text: var(--text-0) !important;
+    --always-dark-overlay: var(--bg-4) !important;
+
+    /* DM tokens */
+    --mwp-primary-theme-color: var(--bg-2) !important;
+    --chat-composer-button-color: var(--accent-2) !important;
+    --chat-outgoing-message-bubble-background-color: var(--bg-2) !important;
+    --chat-incoming-message-bubble-background-color: var(--bg-3) !important;
+
+    /* Radius tokens */
+    --modal-border-radius: 0px !important;
+    --card-border-radius: 0px !important;
+    --button-border-radius: 0px !important;
+}
+
+/* --- Typography & Base Surfaces --- */
+html,
+body,
+main,
+nav,
+article,
+header,
+footer,
+aside,
+section,
+div,
+span,
+p,
+a,
+h1,
+h2,
+h3,
+input,
+textarea,
+button,
+label {
+    font-family: var(--font) !important;
+    letter-spacing: -0.05ch !important;
+}
+
+body,
+#splash-screen {
+    background-color: var(--bg-4) !important;
+    color: var(--text-3) !important;
+    font-weight: 300;
+}
+
+*,
+*::before,
+*::after {
+    box-shadow: none !important;
+}
+
+/* --- Navigation Sidebar & Mobile Bars --- */
+div[role='navigation'],
+nav,
+.x1xgvd2v {
+    background-color: var(--bg-4) !important;
+    border-color: var(--border) !important;
+}
+
+div[role='navigation'] {
+    border-right: var(--border-thickness) solid var(--border);
+}
+
+div[role='navigation'] a,
+div[role='navigation'] div[role='button'] {
+    transition: background-color var(--border-hover-transition), border-color var(--border-hover-transition);
+}
+
+div[role='navigation'] a:hover,
+div[role='navigation'] div[role='button']:hover {
+    background-color: var(--hover) !important;
+}
+
+div[role='navigation'] a[aria-current='page'] {
+    background-color: var(--active) !important;
+    border-left: 2px solid var(--accent-2);
+}
+
+svg[aria-label='Loading...'] {
+    stroke: var(--accent-2) !important;
+}
+
+/* --- Feed Posts --- */
+main article {
+    background-color: var(--bg-4) !important;
+    border: var(--border-thickness) solid var(--border) !important;
+    padding: 12px !important;
+    margin-bottom: var(--gap) !important;
+    box-sizing: border-box;
+    transition: border-color var(--border-hover-transition);
+}
+
+main article:hover {
+    border-color: var(--border-hover) !important;
+}
+
+main article header {
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+/* Comment input inside posts */
+main article textarea,
+main article input {
+    background-color: var(--bg-4) !important;
+    color: var(--text-1) !important;
+}
+
+/* --- Stories Tray & Story Rings --- */
+.x5qyhuo {
+    background-color: var(--bg-4) !important;
+}
+
+/* Replace circular gradient canvas ring with crisp system24 outline */
+button:has(canvas + span > img[alt$="'s profile picture"]) canvas {
+    display: none !important;
+}
+
+button:has(canvas + span > img[alt$="'s profile picture"]) span {
+    outline-style: solid;
+    outline-offset: 2px;
+}
+
+button[aria-label^='Story by'][aria-label$='not seen'] span {
+    outline-color: var(--accent-2) !important;
+    outline-width: 2px !important;
+}
+
+button[aria-label^='Story by']:not([aria-label$='not seen']) span {
+    outline-color: var(--border) !important;
+    outline-width: 1px !important;
+}
+
+/* Story progress bar */
+._ac3p {
+    background-color: var(--accent-2) !important;
+}
+
+/* --- Profile Header & Explore / Profile Grids --- */
+main > div > header {
+    background-color: var(--bg-4) !important;
+    border: var(--border-thickness) solid var(--border);
+    padding: 16px !important;
+    margin-bottom: var(--gap) !important;
+    box-sizing: border-box;
+    transition: border-color var(--border-hover-transition);
+}
+
+main > div > header:hover {
+    border-color: var(--border-hover);
+}
+
+main a[href*='/p/'],
+main a[href*='/reel/'] {
+    border: 1px solid var(--border-light);
+    box-sizing: border-box;
+    transition: border-color var(--border-hover-transition);
+}
+
+main a[href*='/p/']:hover,
+main a[href*='/reel/']:hover {
+    border-color: var(--border-hover) !important;
+}
+
+/* --- Icons & Accents --- */
+svg[aria-label='Unlike'],
+svg[aria-label='Verified'] {
+    fill: var(--accent-2) !important;
+    color: var(--accent-2) !important;
+}
+
+svg[aria-label='Next'],
+svg[aria-label='Go back'],
+svg[aria-label='Close'] {
+    fill: var(--text-1) !important;
+    color: var(--text-1) !important;
+}
+
+/* --- Inputs, Buttons & Links --- */
+input,
+textarea,
+div[role='textbox'] {
+    background-color: var(--bg-4) !important;
+    color: var(--text-1) !important;
+    border-color: var(--border) !important;
+}
+
+input:focus,
+textarea:focus,
+div[role='textbox']:focus {
+    border-color: var(--accent-2) !important;
+    outline: none !important;
+}
+
+button._acan._acap._acas,
+button._acan._acap._acas:visited {
+    background-color: var(--accent-2) !important;
+    color: var(--text-0) !important;
+    border: 1px solid var(--accent-1) !important;
+    font-weight: 500 !important;
+}
+
+button._acan._acap._acas:hover {
+    background-color: var(--accent-1) !important;
+}
+
+button._acan._acap._acat,
+a._acan._acap._acat {
+    background-color: var(--bg-2) !important;
+    color: var(--text-2) !important;
+    border: 1px solid var(--border) !important;
+}
+
+button._acan._acap._acat:hover,
+a._acan._acap._acat:hover {
+    background-color: var(--bg-1) !important;
+    border-color: var(--border-hover) !important;
+}
+
+a,
+a:visited {
+    color: var(--text-2);
+}
+
+a:hover {
+    color: var(--accent-1);
+}
+
+/* --- Dialogs, Popups & Modals --- */
+div[role='dialog'],
+div[role='menu'],
+._aggc {
+    background-color: var(--bg-4) !important;
+    border: var(--border-thickness) solid var(--border-hover) !important;
+    color: var(--text-2) !important;
+    box-sizing: border-box;
+}
+
+/* --- Direct Messages (/direct/) --- */
+.xnz67gz {
+    background-color: var(--bg-4) !important;
+}
+
+.xvbhtw8 {
+    background-color: var(--bg-4) !important;
+    border-color: var(--border) !important;
+}
+
+/* Outgoing & incoming DM bubbles */
+.x11jlvup > div,
+div[style*='--chat-outgoing-message-bubble-background-color'] {
+    border: 1px solid var(--accent-3);
+}
+
+.x1n2onr6 > div,
+div[style*='--chat-incoming-message-bubble-background-color'] {
+    border: 1px solid var(--border);
+}
+
+.xyk4ms5 {
+    color: var(--text-1) !important;
+}
+
+/* DM Composer */
+div[role='textbox'][aria-label='Message'] {
+    padding: 4px 6px;
+}
+
+/* Notes */
+.xsnw5ke,
+.x3zg9eu::after {
+    background-color: var(--bg-3) !important;
+    border: 1px solid var(--border) !important;
+}
+
+/* --- Unrounding & Square Profile Pictures --- */
+@container body style(--unrounding: on) {
+    *,
+    *::before,
+    *::after {
+        border-radius: 0 !important;
+    }
+}
+
+@container body style(--round-pfp: on) {
+    img[alt$="'s profile picture"],
+    button:has(canvas + span > img[alt$="'s profile picture"]) span,
+    span[role='link']:has(> img[alt$="'s profile picture"]) {
+        border-radius: 50% !important;
+    }
+}
+
+/* --- ASCII Profile Headings --- */
+@container body style(--ascii-titles: on) {
+    main > div > header h2,
+    main > div > header h1 {
+        font-family: 'asciid', var(--font) !important;
+        font-weight: 400 !important;
+        letter-spacing: 0 !important;
+    }
+}
+
+/* --- TUI Floating Panel Labels --- */
+@container body style(--panel-labels: on) {
+    main article,
+    main > div > header {
+        position: relative;
+        overflow: visible !important;
+    }
+
+    main article::after,
+    main > div > header::after {
+        display: block;
+        position: absolute;
+        top: -10px;
+        left: 8px;
+        background-color: var(--bg-4);
+        color: var(--label-color);
+        font-family: var(--font);
+        font-weight: var(--label-font-weight);
+        font-size: 13px;
+        line-height: 16px;
+        padding: 0 4px;
+        z-index: 10;
+        pointer-events: none;
+        transition: color var(--border-hover-transition);
+    }
+
+    main article:hover::after,
+    main > div > header:hover::after {
+        color: var(--label-hover-color);
+    }
+
+    main article::after {
+        content: 'post';
+    }
+
+    main > div > header::after {
+        content: 'profile';
+    }
+}
