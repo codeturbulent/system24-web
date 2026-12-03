@@ -258,14 +258,9 @@ body,
 
 /* navigation sidebar & mobile bars */
 div[role='navigation'],
-nav,
-.x1xgvd2v {
+nav {
     background-color: var(--bg-4) !important;
     border-color: var(--border) !important;
-}
-
-div[role='navigation'] {
-    border-right: var(--border-thickness) solid var(--border);
 }
 
 div[role='navigation'] a,
@@ -288,7 +283,7 @@ svg[aria-label='Loading...'] {
 }
 
 /* feed posts */
-main article {
+main article:not(article article) {
     background-color: var(--bg-4) !important;
     border: var(--border-thickness) solid var(--border) !important;
     padding: 12px !important;
@@ -297,20 +292,15 @@ main article {
     transition: border-color var(--border-hover-transition);
 }
 
-main article:hover {
+main article:not(article article):hover {
     border-color: var(--border-hover) !important;
-}
-
-main article header {
-    border-bottom: 1px solid var(--border-light);
-    padding-bottom: 8px;
-    margin-bottom: 8px;
 }
 
 main article textarea,
 main article input {
     background-color: var(--bg-4) !important;
     color: var(--text-1) !important;
+    border: none !important;
 }
 
 /* stories */
@@ -322,17 +312,17 @@ button:has(canvas + span > img[alt$="'s profile picture"]) canvas {
     display: none !important;
 }
 
-button:has(canvas + span > img[alt$="'s profile picture"]) span {
+button:has(canvas + span > img[alt$="'s profile picture"]) span:has(> img[alt$="'s profile picture"]) {
     outline-style: solid;
     outline-offset: 2px;
 }
 
-button[aria-label^='Story by'][aria-label$='not seen'] span {
+button[aria-label^='Story by'][aria-label$='not seen'] span:has(> img[alt$="'s profile picture"]) {
     outline-color: var(--accent-2) !important;
     outline-width: 2px !important;
 }
 
-button[aria-label^='Story by']:not([aria-label$='not seen']) span {
+button[aria-label^='Story by']:not([aria-label$='not seen']) span:has(> img[alt$="'s profile picture"]) {
     outline-color: var(--border) !important;
     outline-width: 1px !important;
 }
@@ -341,7 +331,7 @@ button[aria-label^='Story by']:not([aria-label$='not seen']) span {
     background-color: var(--accent-2) !important;
 }
 
-/* profile & explore grid */
+/* profile header */
 main > div > header {
     background-color: var(--bg-4) !important;
     border: var(--border-thickness) solid var(--border);
@@ -353,18 +343,6 @@ main > div > header {
 
 main > div > header:hover {
     border-color: var(--border-hover);
-}
-
-main a[href*='/p/'],
-main a[href*='/reel/'] {
-    border: 1px solid var(--border-light);
-    box-sizing: border-box;
-    transition: border-color var(--border-hover-transition);
-}
-
-main a[href*='/p/']:hover,
-main a[href*='/reel/']:hover {
-    border-color: var(--border-hover) !important;
 }
 
 /* icons */
@@ -433,7 +411,6 @@ a:hover {
 
 /* dialogs & popups */
 div[role='dialog'],
-div[role='menu'],
 ._aggc {
     background-color: var(--bg-4) !important;
     border: var(--border-thickness) solid var(--border-hover) !important;
@@ -451,12 +428,10 @@ div[role='menu'],
     border-color: var(--border) !important;
 }
 
-.x11jlvup > div,
 div[style*='--chat-outgoing-message-bubble-background-color'] {
     border: 1px solid var(--accent-3);
 }
 
-.x1n2onr6 > div,
 div[style*='--chat-incoming-message-bubble-background-color'] {
     border: 1px solid var(--border);
 }
@@ -472,7 +447,6 @@ div[role='textbox'][aria-label='Message'] {
 .xsnw5ke,
 .x3zg9eu::after {
     background-color: var(--bg-3) !important;
-    border: 1px solid var(--border) !important;
 }
 
 /* unrounding.css */
@@ -528,13 +502,13 @@ div[role='textbox'][aria-label='Message'] {
 }
 
 @container body style(--panel-labels: on) {
-    main article,
+    main article:not(article article),
     main > div > header {
         position: relative;
         overflow: visible !important;
     }
 
-    main article::after,
+    main article:not(article article)::after,
     main > div > header::after {
         display: block;
         position: absolute;
@@ -552,12 +526,12 @@ div[role='textbox'][aria-label='Message'] {
         transition: color var(--border-hover-transition);
     }
 
-    main article:hover::after,
+    main article:not(article article):hover::after,
     main > div > header:hover::after {
         color: var(--label-hover-color);
     }
 
-    main article::after {
+    main article:not(article article)::after {
         content: 'post';
     }
 
